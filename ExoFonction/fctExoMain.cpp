@@ -5,6 +5,7 @@
 
 #include "fctExo.h"
 
+#include <chrono>   // mesure du temps d'exécution (supplément)
 #include <cmath>    // std::isnan
 #include <iostream> // std::cin, std::cout, std::endl
 
@@ -36,6 +37,63 @@ static bool LireEntier(const char* invite, int& valeur)
     return true;
 }
 
+// Supplément (section 5) : vérifie que les deux méthodes donnent le
+// même résultat, puis mesure leur temps d'exécution avec <chrono>.
+static void ComparatifPerformance()
+{
+    std::cout << std::endl
+              << "--- Supplement : comparatif logarithme / boucle ---" << std::endl;
+
+    // 1) Vérification : les deux fonctions doivent donner le même
+    //    résultat pour différentes tailles d'intervalle.
+    const int bornesMax[] = {1, 2, 3, 7, 8, 10, 100, 1000, 1000000};
+    bool identiques = true;
+    for (int borneMax : bornesMax)
+    {
+        int parLog = CalculerNbCoupsDichotoLog(1, borneMax);
+        int parBoucle = CalculerNbCoupsDichotoBoucle(1, borneMax);
+        std::cout << "Intervalle [1 ; " << borneMax << "] : logarithme = " << parLog
+                  << " coup(s), boucle = " << parBoucle << " coup(s)" << std::endl;
+        if (parLog != parBoucle)
+        {
+            identiques = false;
+        }
+    }
+    std::cout << (identiques
+                      ? "Verification : les deux methodes donnent le meme resultat."
+                      : "Verification : ATTENTION, resultats differents !")
+              << std::endl;
+
+    // 2) Mesure du temps d'exécution : on appelle chaque fonction un
+    //    grand nombre de fois (ici 10 millions) pour obtenir une durée
+    //    mesurable. La somme des résultats est affichée pour empêcher
+    //    le compilateur de supprimer les appels (optimisation).
+    const int NB_APPELS = 10000000;
+    long long somme = 0;
+
+    auto startLog = std::chrono::high_resolution_clock::now();
+    for (int i = 0; i < NB_APPELS; i++)
+    {
+        somme += CalculerNbCoupsDichotoLog(1, 1000000);
+    }
+    auto stopLog = std::chrono::high_resolution_clock::now();
+    auto dureeLog = std::chrono::duration_cast<std::chrono::microseconds>(stopLog - startLog);
+
+    auto startBoucle = std::chrono::high_resolution_clock::now();
+    for (int i = 0; i < NB_APPELS; i++)
+    {
+        somme += CalculerNbCoupsDichotoBoucle(1, 1000000);
+    }
+    auto stopBoucle = std::chrono::high_resolution_clock::now();
+    auto dureeBoucle = std::chrono::duration_cast<std::chrono::microseconds>(stopBoucle - startBoucle);
+
+    std::cout << "Temps execution methode logarithme (" << NB_APPELS
+              << " appels) : " << dureeLog.count() << " microseconds" << std::endl;
+    std::cout << "Temps execution methode boucle     (" << NB_APPELS
+              << " appels) : " << dureeBoucle.count() << " microseconds" << std::endl;
+    std::cout << "(somme de controle : " << somme << ")" << std::endl;
+}
+
 int main()
 {
     AfficherMessageAcceuil();
@@ -48,6 +106,7 @@ int main()
                   << "  1 - Afficher le message d'accueil" << std::endl
                   << "  2 - Diviser deux nombres reels" << std::endl
                   << "  3 - Nombre de coups maximum (dichotomie)" << std::endl
+                  << "  4 - Supplement : comparatif logarithme / boucle" << std::endl
                   << "  0 - Quitter" << std::endl;
 
         if (!LireEntier("Votre choix : ", choix))
@@ -93,6 +152,10 @@ int main()
             {
                 std::cout << "Saisie invalide." << std::endl;
             }
+        }
+        else if (choix == 4)
+        {
+            ComparatifPerformance();
         }
         else if (choix != 0)
         {

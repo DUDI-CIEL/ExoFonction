@@ -4,6 +4,7 @@
 
 #include "fctExo.h"
 
+#include <cmath>    // std::log2, std::floor
 #include <iostream> // std::cout, std::cerr, std::endl
 #include <limits>   // std::numeric_limits (pour NaN)
 
@@ -35,6 +36,8 @@ double Diviser(double dividende, double diviseur)
 
 // ---------------------------------------------------------------------
 // CalculerNbCoupsDichoto : nombre de coups maximum en dichotomie.
+// Implémentation par boucle d'itération (voir aussi la version
+// logarithme dans le supplément).
 //
 // Principe : avec n valeurs possibles, chaque coup élimine la moitié
 // des possibilités. On compte combien de fois on peut diviser n par 2
@@ -43,6 +46,14 @@ double Diviser(double dividende, double diviseur)
 //   n = 100 -> 100, 50, 25, 12, 6, 3, 1 : 6 divisions + 1 = 7 coups.
 // ---------------------------------------------------------------------
 int CalculerNbCoupsDichoto(int borneMin, int borneMax)
+{
+    return CalculerNbCoupsDichotoBoucle(borneMin, borneMax);
+}
+
+// ---------------------------------------------------------------------
+// Supplément : version avec une boucle d'itération.
+// ---------------------------------------------------------------------
+int CalculerNbCoupsDichotoBoucle(int borneMin, int borneMax)
 {
     if (borneMax < borneMin)
     {
@@ -60,4 +71,20 @@ int CalculerNbCoupsDichoto(int borneMin, int borneMax)
         nbCoups++;
     }
     return nbCoups;
+}
+
+// ---------------------------------------------------------------------
+// Supplément : version avec les logarithmes.
+// Pour n valeurs possibles, coups max = partie entière de log2(n) + 1.
+//   n = 100 -> log2(100) = 6,64 -> 6 + 1 = 7 coups.
+// ---------------------------------------------------------------------
+int CalculerNbCoupsDichotoLog(int borneMin, int borneMax)
+{
+    if (borneMax < borneMin)
+    {
+        return 0; // intervalle vide : aucun coup
+    }
+
+    long long nbValeurs = static_cast<long long>(borneMax) - borneMin + 1;
+    return static_cast<int>(std::floor(std::log2(static_cast<double>(nbValeurs)))) + 1;
 }
