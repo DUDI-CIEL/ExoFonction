@@ -32,3 +32,32 @@ double Diviser(double dividende, double diviseur)
     }
     return dividende / diviseur;
 }
+
+// ---------------------------------------------------------------------
+// CalculerNbCoupsDichoto : nombre de coups maximum en dichotomie.
+//
+// Principe : avec n valeurs possibles, chaque coup élimine la moitié
+// des possibilités. On compte combien de fois on peut diviser n par 2
+// (division entière) avant d'arriver à 1, puis on ajoute 1 pour le
+// dernier coup qui trouve la valeur.
+//   n = 100 -> 100, 50, 25, 12, 6, 3, 1 : 6 divisions + 1 = 7 coups.
+// ---------------------------------------------------------------------
+int CalculerNbCoupsDichoto(int borneMin, int borneMax)
+{
+    if (borneMax < borneMin)
+    {
+        return 0; // intervalle vide : aucun coup
+    }
+
+    // Nombre de valeurs possibles dans l'intervalle (bornes incluses).
+    // long long pour éviter tout dépassement si les bornes sont grandes.
+    long long nbValeurs = static_cast<long long>(borneMax) - borneMin + 1;
+
+    int nbCoups = 1; // le coup qui trouve la dernière valeur restante
+    while (nbValeurs > 1)
+    {
+        nbValeurs /= 2; // un coup de dichotomie divise par 2
+        nbCoups++;
+    }
+    return nbCoups;
+}

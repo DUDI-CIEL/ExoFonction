@@ -47,6 +47,7 @@ int main()
                   << "Menu :" << std::endl
                   << "  1 - Afficher le message d'accueil" << std::endl
                   << "  2 - Diviser deux nombres reels" << std::endl
+                  << "  3 - Nombre de coups maximum (dichotomie)" << std::endl
                   << "  0 - Quitter" << std::endl;
 
         if (!LireEntier("Votre choix : ", choix))
@@ -70,6 +71,23 @@ int main()
                 {
                     std::cout << dividende << " / " << diviseur << " = " << quotient << std::endl;
                 }
+            }
+            else
+            {
+                std::cout << "Saisie invalide." << std::endl;
+            }
+        }
+        else if (choix == 3)
+        {
+            int borneMin = 0;
+            int borneMax = 0;
+            if (LireEntier("Borne minimale : ", borneMin) &&
+                LireEntier("Borne maximale : ", borneMax))
+            {
+                int nbCoups = CalculerNbCoupsDichoto(borneMin, borneMax);
+                std::cout << "Entre " << borneMin << " et " << borneMax
+                          << ", il faut au maximum " << nbCoups
+                          << " coup(s) en dichotomie." << std::endl;
             }
             else
             {

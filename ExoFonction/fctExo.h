@@ -19,4 +19,14 @@ void AfficherMessageAcceuil();
 // d'erreur est affiché et la fonction retourne NaN (Not a Number).
 double Diviser(double dividende, double diviseur);
 
+// Calcule le nombre de coups maximum nécessaire pour trouver un nombre
+// mystère compris entre borneMin et borneMax (bornes incluses) avec la
+// méthode dichotomique : à chaque coup, on propose le milieu de
+// l'intervalle restant, ce qui divise le nombre de possibilités par 2.
+//   borneMin, borneMax : bornes de l'intervalle de recherche
+// Retourne le nombre de coups maximum, ou 0 si l'intervalle est vide
+// (borneMax < borneMin).
+// Exemple : entre 1 et 100, il faut au maximum 7 coups.
+int CalculerNbCoupsDichoto(int borneMin, int borneMax);
+
 #endif // FCTEXO_H
