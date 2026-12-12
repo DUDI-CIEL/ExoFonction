@@ -5,7 +5,23 @@
 
 #include "fctExo.h"
 
+#include <cmath>    // std::isnan
 #include <iostream> // std::cin, std::cout, std::endl
+
+// Lit un nombre réel saisi par l'utilisateur.
+// Retourne false si la saisie est invalide ou si l'entrée est fermée
+// (fin de fichier), true sinon.
+static bool LireReel(const char* invite, double& valeur)
+{
+    std::cout << invite;
+    if (!(std::cin >> valeur))
+    {
+        std::cin.clear();
+        std::cin.ignore(10000, '\n');
+        return false;
+    }
+    return true;
+}
 
 // Lit un nombre entier saisi par l'utilisateur (même principe).
 static bool LireEntier(const char* invite, int& valeur)
@@ -30,6 +46,7 @@ int main()
         std::cout << std::endl
                   << "Menu :" << std::endl
                   << "  1 - Afficher le message d'accueil" << std::endl
+                  << "  2 - Diviser deux nombres reels" << std::endl
                   << "  0 - Quitter" << std::endl;
 
         if (!LireEntier("Votre choix : ", choix))
@@ -41,6 +58,23 @@ int main()
         if (choix == 1)
         {
             AfficherMessageAcceuil();
+        }
+        else if (choix == 2)
+        {
+            double dividende = 0.0;
+            double diviseur = 0.0;
+            if (LireReel("Dividende : ", dividende) && LireReel("Diviseur  : ", diviseur))
+            {
+                double quotient = Diviser(dividende, diviseur);
+                if (!std::isnan(quotient))
+                {
+                    std::cout << dividende << " / " << diviseur << " = " << quotient << std::endl;
+                }
+            }
+            else
+            {
+                std::cout << "Saisie invalide." << std::endl;
+            }
         }
         else if (choix != 0)
         {
